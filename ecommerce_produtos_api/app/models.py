@@ -1,0 +1,13 @@
+from sqlalchemy import Boolean, Column, Float, Integer, String
+
+from app.database import Base
+
+
+class Produto(Base):
+    __tablename__ = "produtos"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(120), nullable=False, index=True)
+    preco = Column(Float, nullable=False)
+    estoque = Column(Integer, nullable=False, default=0)
+    ativo = Column(Boolean, nullable=False, default=True)
